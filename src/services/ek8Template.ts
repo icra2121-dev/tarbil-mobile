@@ -24,7 +24,6 @@ export type Ek8Source = {
   productionMaterial?: unknown;
   plantingDate?: unknown;
   harvestDate?: unknown;
-  harvestEndDate?: unknown;
   productionAmount?: unknown;
   parcelPolygon: MapPoint[];
   greenhousePolygon: MapPoint[];
@@ -215,7 +214,6 @@ export function buildTaskEk8Source(task: any): Ek8Source {
       task?.harvest_dates ||
       task?.harvest_start_date ||
       getDescriptionValue(task?.description, ["Hasat Başlama Tarihi", "Hasat Tarihleri", "Hasat Başlangıç Tarihi"]),
-    harvestEndDate: task?.harvest_end_date || "",
     productionAmount: task?.production_amount || getDescriptionValue(task?.description, ["Miktar", "Üretim Miktarı"]),
     parcelPolygon,
     greenhousePolygon,
@@ -340,7 +338,7 @@ export function buildOfficialEk8Html(source: Ek8Source) {
               <th>Yetiştiricilik<br/>Yöntemi<br/>Topraklı/<br/>Topraksız</th>
               <th>Üretim<br/>Materyali<br/>Tohum<br/>Fide/Fidan/<br/>Miscel/<br/>Diğer</th>
               <th>Ekim/Dikim<br/>Tarihi</th>
-              <th>Hasat<br/>Başlangıç / Bitiş<br/>Tarihi</th>
+              <th>Hasat<br/>Başlangıç Tarihi</th>
               <th>Üretim<br/>Miktarı<br/>(kg/adet)</th>
             </tr>
             <tr>
@@ -356,7 +354,7 @@ export function buildOfficialEk8Html(source: Ek8Source) {
               <td>${escapeHtml(source.cultivationMethod, "")}</td>
               <td>${escapeHtml(source.productionMaterial, "")}</td>
               <td>${escapeHtml(source.plantingDate, "")}</td>
-              <td>${escapeHtml([source.harvestDate, source.harvestEndDate].filter(Boolean).join(" / "), "")}</td>
+              <td>${escapeHtml(source.harvestDate, "")}</td>
               <td>${escapeHtml(source.productionAmount, "")}</td>
             </tr>
             <tr>${Array.from({ length: 14 }, () => "<td>&nbsp;</td>").join("")}</tr>

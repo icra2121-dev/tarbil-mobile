@@ -319,26 +319,6 @@ export default function HomeScreen() {
   );
 }
 
-function DashboardQuickAction({
-  icon,
-  label,
-  onPress,
-}: {
-  icon: keyof typeof MaterialCommunityIcons.glyphMap;
-  label: string;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable onPress={onPress} style={styles.quickActionButton}>
-      <View style={styles.quickActionIcon}>
-        <MaterialCommunityIcons name={icon} color="#7dd3fc" size={21} />
-      </View>
-      <Text style={styles.quickActionLabel}>{label}</Text>
-      <MaterialCommunityIcons name="chevron-right" color="#64748b" size={18} />
-    </Pressable>
-  );
-}
-
 function StatCard({
   helper,
   label,
@@ -610,38 +590,6 @@ const styles = StyleSheet.create({
     borderColor: "#1e293b",
     padding: 14,
     gap: 12,
-  },
-  quickActionsSubtitle: {
-    color: "#94a3b8",
-    fontSize: 12,
-    marginTop: 4,
-  },
-  quickActionsGrid: {
-    gap: 8,
-  },
-  quickActionButton: {
-    minHeight: 54,
-    borderRadius: 9,
-    borderWidth: 1,
-    borderColor: "#273449",
-    backgroundColor: "#111827",
-    flexDirection: "row",
-    alignItems: "center",
-    paddingHorizontal: 10,
-    gap: 10,
-  },
-  quickActionIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 8,
-    backgroundColor: "#082f49",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  quickActionLabel: {
-    flex: 1,
-    color: "#e2e8f0",
-    fontWeight: "800",
   },
   createTaskCard: { flexDirection: "row", alignItems: "center", gap: 12, padding: 16, borderRadius: 10, backgroundColor: "#14532d", borderWidth: 1, borderColor: "#22c55e" },
   createTaskIcon: { width: 40, height: 40, borderRadius: 10, backgroundColor: "#86efac", alignItems: "center", justifyContent: "center" },

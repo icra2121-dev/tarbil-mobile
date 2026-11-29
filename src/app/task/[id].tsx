@@ -33,7 +33,6 @@ import { fixMojibake } from "../../utils/text";
 import {
   getTaskStatus,
   getTaskWorkflowKind,
-  hasGreenhousePolygon,
   hasReportDownload,
   hasKobuksSync,
   hasReportOutput,

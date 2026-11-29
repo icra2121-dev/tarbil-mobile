@@ -371,26 +371,6 @@ function NewTaskContent() {
   );
 }
 
-function Field({
-  label,
-  compact,
-  ...props
-}: {
-  label: string;
-  value: string;
-  onChangeText: (value: string) => void;
-  placeholder: string;
-  compact?: boolean;
-  keyboardType?: "default" | "number-pad" | "phone-pad";
-}) {
-  return (
-    <View style={compact ? styles.compactField : styles.field}>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput {...props} placeholderTextColor="#64748b" style={styles.input} />
-    </View>
-  );
-}
-
 function SummaryItem({ label, value }: { label: string; value: unknown }) {
   return (
     <View style={styles.summaryItem}>
@@ -566,18 +546,6 @@ const styles = StyleSheet.create({
     marginTop: 5,
     fontWeight: "800",
     lineHeight: 17,
-  },
-  field: {
-    gap: 6,
-  },
-  compactField: {
-    flex: 1,
-    gap: 6,
-  },
-  label: {
-    color: "#94a3b8",
-    fontSize: 12,
-    fontWeight: "800",
   },
   input: {
     backgroundColor: "#111827",
