@@ -249,7 +249,7 @@ export default function DetectionReportScreen() {
         points.map(async (point, index) => {
           const photoFile = new File(point.photo_uri);
           if (!photoFile.exists) throw new Error(`Fotoğraf dosyası bulunamadı: ${index + 1}`);
-          const path = `standalone-detection/${user.id}/${reportId}-${index}.jpg`;
+          const path = `${user.id}/standalone-detection/${reportId}-${index}.jpg`;
           const upload = await supabase.storage.from("task-evidence").upload(path, photoFile, {
             contentType: "image/jpeg",
             upsert: false,
